@@ -1,1 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Consumption Predictor</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;display:flex;flex-direction:column;align-items:center;padding:20px}
+.container{background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.1);width:100%;max-width:400px;box-sizing:border-box}
+h1{color:#333;margin-bottom:20px;text-align:center;font-size:25px}
+form label,form input{display:block;width:100%;margin-bottom:10px;box-sizing:border-box}
+form input[type=number]{padding:10px;border:1px solid #ccc;border-radius:4px}
+input[type=submit]{background:#4CAF50;color:white;padding:12px 20px;border:0;border-radius:4px;cursor:pointer;font-size:16px;margin-top:10px}
+input[type=submit]:hover{background:#45a049}
+.result-box{margin-top:20px;padding:15px;border-radius:4px;text-align:center;font-size:1.1em}
+.prediction-units{background:#e0f7fa;border:1px solid #b2ebf2;color:#00796b;margin-bottom:10px}
+.bill-amount{background:#fff3e0;border:1px solid #ffcc80;color:#e65100;font-weight:bold}
+.suggestion{margin-top:15px;padding:15px;border-radius:4px;background:#dcedc8;border:1px solid #aed581;color:#33691e;font-size:.95em;text-align:left}
+.suggestion strong{color:#1b5e20}
+.error{color:#c62828;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Electricity Consumption Predictor</h1>
+<form method="POST" action="/">
+<label for="year">Year:</label>
+<input type="number" id="year" name="Year" value="2024" min="2000" required>
+<label for="month">Month:</label>
+<input type="number" id="month" name="Month" value="9" min="1" max="12" required>
+<label for="appliances">Appliances (Index/Value):</label>
+<input type="number" step="any" min="0" id="appliances" name="appliances" placeholder="e.g. 15" required>
+<label for="people">People (No. of Persons):</label>
+<input type="number" step="any" min="1" id="people" name="people" placeholder="e.g. 4" required>
+<label for="prev_units">Previous Units:</label>
+<input type="number" step="any" min="0" id="prev_units" name="prev_units" placeholder="e.g. 250" required>
+<input type="submit" value="Predict">
+</form>
+{% if prediction %}
+<div class="result-box prediction-units"><h2>Predicted Consumption: {{ prediction }}</h2></div>
+{% endif %}
+{% if bill %}
+<div class="result-box bill-amount"><h2>Estimated Bill Amount: {{ bill }}</h2></div>
+<div class="suggestion">
+<strong>Tips to Save Electricity:</strong>
+<ul>
+{% if appliance_val > 15 %}<li>Reduce usage of high-wattage appliances to lower bills.</li>{% endif %}
+{% if people_val > 4 %}<li>Encourage family members to switch off unused devices.</li>{% endif %}
+{% if appliance_val <= 15 and people_val <= 4 %}<li>Your usage looks moderate. Keep up the good energy habits!</li>{% endif %}
+</ul>
+</div>
+{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+</div>
+</body>
+</html>
 
